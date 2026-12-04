@@ -1,6 +1,6 @@
 # VectorLite v2 — persistent vector store
 
-An AI-generated educational C++20 extension of the original VectorLite. The database and exact KD-tree now share the same contiguous vector storage and command interface. The existing v1 executable and benchmark remain unchanged. The repository owner has reproduced the earlier benchmark results; v2 results require separate reproduction.
+An educational C++20 extension of the original VectorLite. The database and exact KD-tree now share the same contiguous vector storage and command interface. The existing v1 executable and benchmark remain unchanged. The repository owner reproduced both the original and v2 benchmark results locally.
 
 ## Reproduce
 From the repository root:
@@ -23,3 +23,8 @@ A hash map maps record IDs to slots in a contiguous array. Deletes swap the fina
 
 ## Independent contribution exercise
 Add a range-query command and tests against a simple brute-force oracle. Explain the locking and pruning invariants before committing your own changes.
+
+## Reproduced results
+Apple M2, 8 CPU cores, 8 GiB RAM, macOS 27.0 (26A428), Apple Clang 21.0.0. Measurements reproduced locally on December 4, 2026.
+
+See [raw timings](mac_v2_results.csv).

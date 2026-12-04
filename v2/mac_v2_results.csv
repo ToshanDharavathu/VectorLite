@@ -1,0 +1,4 @@
+dimension,records,scan_median_us,kd_median_us,queries
+3,2000,6.917,2,100
+8,2000,7.875,17.7295,100
+32,2000,22.417,34.8335,100

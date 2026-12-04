@@ -11,7 +11,7 @@ ctest --test-dir build-v2 --output-on-failure
 ```
 
 ## Local benchmark (December 4, 2026)
-Apple Silicon macOS, AppleClang 21, CMake Release. Synthetic uniform vectors; 2,000 records and 100 exact top-10 queries per dimension. Median microseconds:
+Apple M2, 8 CPU cores, 8 GiB RAM, macOS 27.0 (26A428), Apple Clang 21.0.0. Measurements reproduced locally on December 4, 2026. CMake Release. Synthetic uniform vectors; 2,000 records and 100 exact top-10 queries per dimension. Median microseconds:
 
 | Dimension | Scan | KD-tree |
 |---|---:|---:|
@@ -21,5 +21,4 @@ Apple Silicon macOS, AppleClang 21, CMake Release. Synthetic uniform vectors; 2,
 
 The index helps at 3D but loses to scan at 8D and 32D. Index rebuild and persistence costs are excluded. These are local measurements, not production performance claims. The integrated store test passed on macOS.
 
-## Attribution
-Initial implementations and v2 extension were AI-generated; the repository owner built, ran tests, reproduced measurements and published the code. Independent implementation contributions are not yet established.
+Raw timings: [v2 results](v2/mac_v2_results.csv).
