@@ -1,0 +1,8 @@
+cmake_minimum_required(VERSION 3.16)
+project(VectorLite LANGUAGES CXX)
+set(CMAKE_CXX_STANDARD 23)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+add_executable(vectorlite src/main.cpp)
+target_compile_options(vectorlite PRIVATE -Wall -Wextra -Wpedantic)
+enable_testing()
+add_test(NAME vectorlite_tests COMMAND vectorlite --test)
