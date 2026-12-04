@@ -1,33 +1,25 @@
-# VectorLite
+# VectorLite — persistent vector store
 
-An educational C++ embedded record store with exact vector similarity search. Initial implementation generated with ChatGPT as a learning scaffold; subsequent contributions should be documented in commits. No full SQL parser or approximate vector index is implemented.
+Educational C++ vector store. Version 2 integrates exact KD-tree search with contiguous storage, an ID hash index, checksummed binary write-ahead logging and shared/exclusive locking. See [v2 architecture, commands and limitations](v2/README.md). The original text-snapshot implementation and standalone KD-tree experiment remain in this repository for historical comparison.
 
-## Build and test
-
+## Build and reproduce v2
 ```sh
-cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
-cmake --build build --parallel
-ctest --test-dir build --output-on-failure
-./build/vectorlite --bench
+cmake -S v2 -B build-v2 -DCMAKE_BUILD_TYPE=Release
+cmake --build build-v2
+ctest --test-dir build-v2 --output-on-failure
+./build-v2/vectorlite2 --bench
 ```
 
-## Interactive example
+## Local benchmark (December 4, 2026)
+Apple Silicon macOS, AppleClang 21, CMake Release. Synthetic uniform vectors; 2,000 records and 100 exact top-10 queries per dimension. Median microseconds:
 
-Run `./build/vectorlite`, then enter:
+| Dimension | Scan | KD-tree |
+|---|---:|---:|
+| 3 | 6.917 | 2.000 |
+| 8 | 7.875 | 17.7295 |
+| 32 | 22.417 | 34.8335 |
 
-```
-INSERT 1 "apple" 1 0 0
-INSERT 2 "banana" 0 1 0
-SELECT ID 1
-NEAREST 1 1 0 0
-SAVE example.db
-DELETE 1
-LOAD example.db
-SELECT ID 1
-```
+The index helps at 3D but loses to scan at 8D and 32D. Index rebuild and persistence costs are excluded. These are local measurements, not production performance claims. The integrated store test passed on macOS.
 
-The default interactive vector dimension is three. Distance output is squared Euclidean distance. The ordered map provides logarithmic ID lookup. Exact top-k search scans all n vectors of dimension d and uses partial sorting, taking O(nd + n log k) for k >= 2 and O(n) auxiliary storage. Persistence uses text snapshots, not transactional storage.
-
-## Benchmarks
-
-`--bench` generates 32-dimensional synthetic vectors and runs 50 top-10 queries per dataset using a fixed seed. See BENCHMARKS.md for historical results. Run locally before citing results. Potential extensions: bounded top-k heap, approximate search, robust input validation and crash-safe persistence.
+## Attribution
+Initial implementations and v2 extension were AI-generated; the repository owner built, ran tests, reproduced measurements and published the code. Independent implementation contributions are not yet established.
