@@ -1,0 +1,13 @@
+name: VectorLite v2 tests
+on: [push, pull_request]
+jobs:
+  tests:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: cmake -S v2 -B build-v2 -DCMAKE_BUILD_TYPE=Debug -DSANITIZE=ON
+      - run: cmake --build build-v2 --parallel
+      - run: ctest --test-dir build-v2 --output-on-failure
